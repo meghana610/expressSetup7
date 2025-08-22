@@ -34,14 +34,23 @@ app.post("/students/:roll",(req,res)=>{
     res.json(roll)
 })
 
-app.get("/link",(req,res)=>{
+app.get("/url/:link",(req,res)=>{
     try{
-res.redirect("https://google.com")
+         let url = res.params.link;
+
+         res.redirect(`https://${url}.com`);
     }catch (error){
     console.log(error)
  }    
 })
 
+app.get("/download",(req,res)=>{
+    try{
+        res.download("./allu.webp")
+    } catch (error) {
+        console.log(error)
+    }
+})
 
 
 //req.params
