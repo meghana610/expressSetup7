@@ -21,18 +21,36 @@ app.get("/global", (req, res) => {
 
 
 app.post("/register",(req,res)=>{
-   res.send("This is register page");
+   res.json({msg : "user registerd successfully"})
+   console.log( {"msg": "user registerd successfully"})
 
 });
 
-app.post("/students/:id",(req,res)=>{
-    let id = req.params.id;
-    console.log(id)
-    res.json(id)
+
+
+app.post("/students/:roll",(req,res)=>{
+    let roll = req.params.roll;
+    console.log(roll)
+    res.json(roll)
+})
+
+app.get("/link",(req,res)=>{
+    try{
+res.redirect("https://google.com")
+    }catch (error){
+    console.log(error)
+ }    
 })
 
 
+
 //req.params
+
+app.get("/college/:names",(req,res)=>{
+    let collegeName = req.params.names;
+    console.log(collegeName);
+    res.json(collegeName);
+});
 
 
 // Start server
